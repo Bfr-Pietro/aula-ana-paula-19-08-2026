@@ -117,6 +117,35 @@
                 document.getElementById('mensagem-produto').textContent = 'Produto Cadastrado!'
             })
         })
+
+// Produtos que já existem
+let produtos = [
+    { nome: 'Camiseta', preco: 49.90 },
+    { nome: 'Caneca', preco: 24.90 },
+    { nome: 'Boné', preco: 39.90 }
+];
+
+function cardProdutos(produto) {
+    return `
+        <div class="card-produto">
+            <h3>${produto.nome}</h3>
+            <p>R$ ${produto.preco.toFixed(2)}</p>
+        </div>
+    `;
+}
+
+function renderProdutos() {
+    const container = document.getElementById('tela-produtos');
+
+    const cards = produtos.map(cardProdutos).join('');
+
+    container.innerHTML = `
+        <h2>Tela de Produtos</h2>
+        ${cards}
+    `;
+}
+
+renderProdutos();
     </script>
 
 </body>
